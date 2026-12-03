@@ -13,7 +13,8 @@ function onScroll(){
   const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
   header.classList.toggle('scrolled', y > 10);
   bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
-  if (!reduce) par.forEach(el => el.style.translate = `0 ${y * el.dataset.parallax}px`);
+  if (!reduce && innerWidth > 700) par.forEach(el => el.style.translate = `0 ${y * el.dataset.parallax}px`);
+  else par.forEach(el => el.style.translate = '');
 }
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
@@ -23,9 +24,11 @@ toggle.addEventListener('click', () => {
   const open = menu.classList.toggle('open');
   toggle.classList.toggle('open', open);
   toggle.setAttribute('aria-expanded', open);
+  document.body.classList.toggle('menu-open', open);
 });
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   menu.classList.remove('open'); toggle.classList.remove('open'); toggle.setAttribute('aria-expanded', false);
+  document.body.classList.remove('menu-open');
 }));
 
 // WhatsApp

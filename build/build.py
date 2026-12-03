@@ -139,6 +139,11 @@ def layout(R, active, title, desc, body, og_img='assets/img/header-tratamentos.w
     <a href="{R}index.html" class="logo" aria-label="{SITE} – início"><img src="{R}assets/logo.png" alt="{SITE}" width="131" height="66"></a>
     <ul id="menu">
       {nav}
+      <li class="menu-cta"><a href="{R}clinicas.html" class="btn btn-primary">Agendar Consulta</a></li>
+      <li class="menu-social">
+        <a href="https://www.facebook.com/centroodontologicodanilomarega" target="_blank" rel="noopener" aria-label="Facebook">{ICON["fb"]}</a>
+        <a href="https://www.instagram.com/centroodontologicodanilomarega/" target="_blank" rel="noopener" aria-label="Instagram">{ICON["ig"]}</a>
+      </li>
     </ul>
     <div class="nav-right">
       <div class="social">
@@ -202,6 +207,7 @@ def layout(R, active, title, desc, body, og_img='assets/img/header-tratamentos.w
     <div class="copy">
       <span>© <span id="ano">2026</span> {SITE}. Todos os direitos reservados.</span>
       <a href="mailto:contato@danilomarega.com">contato@danilomarega.com</a>
+      <span class="dev">Desenvolvido por <a href="https://www.ontrackagenciadigital.com.br/" target="_blank" rel="noopener">OnTrack</a></span>
     </div>
   </div>
 </footer>
@@ -224,13 +230,13 @@ def layout(R, active, title, desc, body, og_img='assets/img/header-tratamentos.w
 # ---------- artigos ----------
 OLD = 'https://danilomarega.com.br/'
 POST_COVER = {
-    'saude-bucal-do-adulto': 'assets/img/zahnreinigung.webp',
-    'saude-bucal-12-a-21-anos': 'assets/img/ortodontia-1.webp',
-    'saude-bucal-6-a-12-anos': 'assets/img/blog_img_1.webp',
-    'saude-bucal-0-a-6-anos': 'assets/saude-bucal.webp',
-    'saude-bucal-em-evidencia': 'assets/img/blog_img_2.webp',
-    'problemas-oclusais-e-ortopedia-funcional-dos-maxilares': 'assets/img/blog_img_4.webp',
-    'ortopedia-funcional-dos-maxilares-e-disfuncao-temporomandibular': 'assets/img/blog_img_6.webp',
+    'saude-bucal-do-adulto': 'assets/img/art-adulto.webp',
+    'saude-bucal-12-a-21-anos': 'assets/img/art-12a21.webp',
+    'saude-bucal-6-a-12-anos': 'assets/img/art-6a12.webp',
+    'saude-bucal-0-a-6-anos': 'assets/img/art-0a6.webp',
+    'saude-bucal-em-evidencia': 'assets/saude-bucal.webp',
+    'problemas-oclusais-e-ortopedia-funcional-dos-maxilares': 'assets/img/ortodontia-modelo.webp',
+    'ortopedia-funcional-dos-maxilares-e-disfuncao-temporomandibular': 'assets/dtm.webp',
 }
 POST_CAT = {
     'saude-bucal-do-adulto': 'Saúde Bucal', 'saude-bucal-12-a-21-anos': 'Saúde Bucal',
@@ -280,6 +286,8 @@ def fix_body(p, imgmap, R):
         return f'href="{html.escape(url)}" target="_blank" rel="noopener"'
     b = re.sub(r'href="([^"]+)"', link, b)
     b = re.sub(r'<p>\s*</p>', '', b)
+    # parágrafos curtos sem ponto final são subtítulos
+    b = re.sub(r'<p>([^<.;:]{3,90})</p>', r'<h2>\1</h2>', b)
     return b
 
 
