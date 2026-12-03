@@ -534,3 +534,10 @@ html{-webkit-tap-highlight-color:transparent}
   .pills.grid{grid-template-columns:1fr}
 }
 .prose>h2:first-child,.prose>h3:first-child{margin-top:0}
+
+/* carrosséis: só rolam na horizontal; o gesto vertical passa para a página */
+@media (max-width:700px){
+  .cards,#artigos .posts,.related .posts,.filters,.tabs-nav .wrap{overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+  .cards .card,#artigos .post,.related .post{touch-action:pan-x pan-y;transform-style:flat}
+  .card-body{transform:none}
+}
